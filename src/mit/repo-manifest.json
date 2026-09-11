@@ -1,0 +1,170 @@
+[
+  {
+    "id": 160241765,
+    "name": "2018-elections-official",
+    "full_name": "MEDSL/2018-elections-official",
+    "url": "https://api.github.com/repos/MEDSL/2018-elections-official"
+  },
+  {
+    "id": 154860792,
+    "name": "2018-elections-unoffical",
+    "full_name": "MEDSL/2018-elections-unoffical",
+    "url": "https://api.github.com/repos/MEDSL/2018-elections-unoffical"
+  },
+  {
+    "id": 220078224,
+    "name": "2019-elections-unofficial",
+    "full_name": "MEDSL/2019-elections-unofficial",
+    "url": "https://api.github.com/repos/MEDSL/2019-elections-unofficial"
+  },
+  {
+    "id": 335722298,
+    "name": "2020-elections-official",
+    "full_name": "MEDSL/2020-elections-official",
+    "url": "https://api.github.com/repos/MEDSL/2020-elections-official"
+  },
+  {
+    "id": 246647903,
+    "name": "2020-Primaries-Official",
+    "full_name": "MEDSL/2020-Primaries-Official",
+    "url": "https://api.github.com/repos/MEDSL/2020-Primaries-Official"
+  },
+  {
+    "id": 244955544,
+    "name": "2020-primaries-unofficial",
+    "full_name": "MEDSL/2020-primaries-unofficial",
+    "url": "https://api.github.com/repos/MEDSL/2020-primaries-unofficial"
+  },
+  {
+    "id": 575507335,
+    "name": "2022-elections-official",
+    "full_name": "MEDSL/2022-elections-official",
+    "url": "https://api.github.com/repos/MEDSL/2022-elections-official"
+  },
+  {
+    "id": 887949690,
+    "name": "2024-elections-official",
+    "full_name": "MEDSL/2024-elections-official",
+    "url": "https://api.github.com/repos/MEDSL/2024-elections-official"
+  },
+  {
+    "id": 881546293,
+    "name": "2024-EPC",
+    "full_name": "MEDSL/2024-EPC",
+    "url": "https://api.github.com/repos/MEDSL/2024-EPC"
+  },
+  {
+    "id": 151258436,
+    "name": "constituency-returns",
+    "full_name": "MEDSL/constituency-returns",
+    "url": "https://api.github.com/repos/MEDSL/constituency-returns"
+  },
+  {
+    "id": 152626308,
+    "name": "county-returns",
+    "full_name": "MEDSL/county-returns",
+    "url": "https://api.github.com/repos/MEDSL/county-returns"
+  },
+  {
+    "id": 133088507,
+    "name": "data-management",
+    "full_name": "MEDSL/data-management",
+    "url": "https://api.github.com/repos/MEDSL/data-management"
+  },
+  {
+    "id": 140502041,
+    "name": "documentation",
+    "full_name": "MEDSL/documentation",
+    "url": "https://api.github.com/repos/MEDSL/documentation"
+  },
+  {
+    "id": 133693968,
+    "name": "election-scrapers",
+    "full_name": "MEDSL/election-scrapers",
+    "url": "https://api.github.com/repos/MEDSL/election-scrapers"
+  },
+  {
+    "id": 126053817,
+    "name": "elections",
+    "full_name": "MEDSL/elections",
+    "url": "https://api.github.com/repos/MEDSL/elections"
+  },
+  {
+    "id": 143452533,
+    "name": "elections-performance-index",
+    "full_name": "MEDSL/elections-performance-index",
+    "url": "https://api.github.com/repos/MEDSL/elections-performance-index"
+  },
+  {
+    "id": 308659551,
+    "name": "election_night2020",
+    "full_name": "MEDSL/election_night2020",
+    "url": "https://api.github.com/repos/MEDSL/election_night2020"
+  },
+  {
+    "id": 172765170,
+    "name": "ggmedsl",
+    "full_name": "MEDSL/ggmedsl",
+    "url": "https://api.github.com/repos/MEDSL/ggmedsl"
+  },
+  {
+    "id": 258629103,
+    "name": "healthy_elections",
+    "full_name": "MEDSL/healthy_elections",
+    "url": "https://api.github.com/repos/MEDSL/healthy_elections"
+  },
+  {
+    "id": 395758743,
+    "name": "local-jurisdiction-elections-official",
+    "full_name": "MEDSL/local-jurisdiction-elections-official",
+    "url": "https://api.github.com/repos/MEDSL/local-jurisdiction-elections-official"
+  },
+  {
+    "id": 138615674,
+    "name": "medslcleaner",
+    "full_name": "MEDSL/medslcleaner",
+    "url": "https://api.github.com/repos/MEDSL/medslcleaner"
+  },
+  {
+    "id": 132956670,
+    "name": "official-precinct-returns",
+    "full_name": "MEDSL/official-precinct-returns",
+    "url": "https://api.github.com/repos/MEDSL/official-precinct-returns"
+  },
+  {
+    "id": 138760953,
+    "name": "precinct-shapefiles",
+    "full_name": "MEDSL/precinct-shapefiles",
+    "url": "https://api.github.com/repos/MEDSL/precinct-shapefiles"
+  },
+  {
+    "id": 521475272,
+    "name": "precinct_sql_databases",
+    "full_name": "MEDSL/precinct_sql_databases",
+    "url": "https://api.github.com/repos/MEDSL/precinct_sql_databases"
+  },
+  {
+    "id": 133056559,
+    "name": "primaries",
+    "full_name": "MEDSL/primaries",
+    "url": "https://api.github.com/repos/MEDSL/primaries"
+  },
+  {
+    "id": 236788688,
+    "name": "primary-precinct-returns",
+    "full_name": "MEDSL/primary-precinct-returns",
+    "url": "https://api.github.com/repos/MEDSL/primary-precinct-returns"
+  },
+  {
+    "id": 514274181,
+    "name": "replication-scripts",
+    "full_name": "MEDSL/replication-scripts",
+    "url": "https://api.github.com/repos/MEDSL/replication-scripts"
+  },
+  {
+    "id": 151315068,
+    "name": "state-returns",
+    "full_name": "MEDSL/state-returns",
+    "url": "https://api.github.com/repos/MEDSL/state-returns"
+  }
+]
