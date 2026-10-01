@@ -2,9 +2,8 @@ import { DuckDBInstanceCache, DuckDBTypeId } from "@duckdb/node-api";
 import { formatDurationMs } from "./time.js";
 import { DuckDBGlobalSettingKey } from "../reference/duckdb-settings.js";
 import { Sql, sql, SqlScalar, SqlString } from "./sql.js";
-import z, { parseAsync } from "zod";
+import z from "zod";
 import { getEnumStringKeys } from "./enum.js";
-import { CorpusSelector } from "./corpus.js";
 import { assertUnreachable } from "./control.js";
 
 // TDOO: env vars?
@@ -12,8 +11,6 @@ const globalOpts = {
   threads: "2",
   memory_limit: "14GB",
 } satisfies Partial<Record<DuckDBGlobalSettingKey, unknown>>;
-
-export type DuckDBTypeName = keyof typeof DuckDBTypeId;
 
 // TODO: work into TS config object instead of SQL (maybe along with enabling interpolation in sql tag?)
 const sessionConfQuery = sql`
@@ -51,15 +48,20 @@ export const runTimed = async <T>(
   };
 };
 
+export const zDuckDBTypeName = z.enum(getEnumStringKeys(DuckDBTypeId));
+export type DuckDBTypeName = z.infer<typeof zDuckDBTypeName>;
+
+/** Descriptor as returned by `sniff_csv()` flavor queries */
+export const zSimpleColumnDescriptor = z.object({
+  name: z.string(),
+  type: zDuckDBTypeName,
+});
+export type SimpleColumnDescriptor = z.infer<typeof zSimpleColumnDescriptor>;
+
+/** Descriptor as returned by `DESCRIBE SELECT *` flavor queries */
 export const zColumnDescriptor = z.object({
   column_name: z.string(),
-  column_type: z.enum([
-    "VARCHAR",
-    "BIGINT",
-    "BOOLEAN",
-    "DATE",
-    "DOUBLE",
-  ] satisfies DuckDBTypeName[]), // TODO: as needed
+  column_type: zDuckDBTypeName,
   null: z.enum(["YES"]), // TODO: as needed
   key: z.null(),
   default: z.null(),
@@ -75,12 +77,7 @@ export const zFileDescriptor = z.object({
   Comment: z.string(),
   SkipRows: z.number(),
   HasHeader: z.boolean(),
-  Columns: z.array(
-    z.object({
-      name: z.string(),
-      type: z.enum(getEnumStringKeys(DuckDBTypeId)),
-    }),
-  ),
+  Columns: z.array(zSimpleColumnDescriptor),
   DateFormat: z.string().nullable(),
   TimestampFormat: z.string().nullable(),
   UserArguments: z.string().nullable(),

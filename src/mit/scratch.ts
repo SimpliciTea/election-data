@@ -1,5 +1,4 @@
 import { CorpusSelector, getCorpusDescriptor } from "../utils/corpus.js";
-import { logDeep } from "../utils/logging.js";
 
 /**
  * Workshopping extracting a projection for use without having full normalized the archive
