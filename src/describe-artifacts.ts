@@ -4,13 +4,25 @@ import {
   getCorpusDescriptor,
   logColumnConflictSamples,
   logColumnSummary,
-} from "../utils/corpus.js";
-import { logDeep } from "../utils/logging.js";
+} from "./utils/corpus.js";
+import { parseArgs } from "node:util";
+import { logDeep } from "./utils/logging.js";
+
+const { values: args } = parseArgs({
+  options: {
+    corpus: { type: "string", short: "c" },
+    stage: { type: "string", short: "stage" },
+  },
+});
+
+console.log(args);
+
+process.exit(0);
 
 const selector: CorpusSelector = {
   name: "MEDSL",
   stage: "raw",
-  formats: ["csv", "tab"],
+  sourceFormats: ["csv", "tab"],
 };
 
 // TODO: Consider TS over .json for corpus-descriptor for derived column name mapped types?

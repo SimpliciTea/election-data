@@ -1,3 +1,4 @@
+import { CorpusSelector } from "./utils/corpus.js";
 import {
   logDeep,
   getDuckDbConnection,
@@ -5,7 +6,7 @@ import {
   sql,
   logSep,
   zColumnDescriptor,
-} from "../utils/index.js";
+} from "./utils/index.js";
 
 const getColumnDescriptions = async (filePath: string) => {
   const res = await conn.run(sql`DESCRIBE SELECT * FROM read_csv(?)`, [
@@ -26,7 +27,13 @@ type FailResult = {
   error: unknown;
 };
 
-const filePaths = await getFilePathsOf("MEDSL", "raw", ["csv", "tab"]);
+const selector: CorpusSelector = {
+  name: "MEDSL",
+  stage: "raw",
+  sourceFormats: ["csv", "tab"],
+};
+
+const filePaths = await getFilePathsOf(selector);
 const fileCount = filePaths.length;
 const failures: FailResult[] = [];
 

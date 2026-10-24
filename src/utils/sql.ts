@@ -4,7 +4,7 @@ export type SqlString = string & { readonly __brand: "Sql" };
 // bare minimum branded sql tag template literal, enables `Inline SQL` extension's syntax highlighting
 export const sql = (
   strings: TemplateStringsArray,
-  ...values: string[]
+  ...values: SqlString[]
 ): SqlString => {
   const out = strings.reduce(
     (acc, seg, i) => `${acc}${seg}${values[i] ?? ""}`,
@@ -14,24 +14,34 @@ export const sql = (
   return out as SqlString;
 };
 
-export type SqlScalar = string | number;
+export type SqlScalar = string | number | null;
+
+const identifierScalarFn = (name: string) =>
+  `"${name.replaceAll('"', '""')}"` as SqlString;
+const stringScalarFn = (value: string) =>
+  `'${value.replaceAll("'", "''")}'` as SqlString;
+const literalScalarFn = (value: SqlScalar) =>
+  (typeof value === "string"
+    ? stringScalarFn(value)
+    : String(value)) as SqlString;
+const rawScalarFn = (value: SqlScalar) => String(value) as SqlString;
 
 const scalarFns = {
-  identifier: (name: string) => `"${name.replaceAll('"', '""')}"`,
-  string: (value: string) => `'${value.replaceAll("'", "''")}'`,
-  literal: (value: SqlScalar) =>
-    typeof value === "number" ? String(value) : Sql.string(value),
+  identifier: identifierScalarFn,
+  string: stringScalarFn,
+  literal: literalScalarFn,
+  raw: rawScalarFn,
 } as const;
 
 type ScalarFn = (typeof scalarFns)[keyof typeof scalarFns];
 
-type Accepts<T, F> = F extends (args: infer A) => unknown
+type AcceptsArgType<T, F> = F extends (args: infer A) => unknown
   ? [T] extends [A]
     ? F
     : never
   : never;
 
-type ScalarFnFor<T> = Accepts<T, ScalarFn>;
+type ScalarFnFor<T> = AcceptsArgType<T, ScalarFn>;
 
 type JoinOpts<T extends SqlScalar> = {
   /** @default identity */
@@ -53,6 +63,6 @@ export const Sql = {
       ? (mapFn as (value: T) => string)
       : (value: T) => String(value);
 
-    return values.map(resolvedMapFn).join(delimiter);
+    return values.map(resolvedMapFn).join(delimiter) as SqlString;
   },
 };

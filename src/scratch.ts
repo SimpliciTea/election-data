@@ -1,4 +1,4 @@
-import { CorpusSelector, getCorpusDescriptor } from "../utils/corpus.js";
+import { CorpusSelector, getCorpusDescriptor } from "./utils/corpus.js";
 
 /**
  * Workshopping extracting a projection for use without having full normalized the archive
@@ -21,7 +21,7 @@ import { CorpusSelector, getCorpusDescriptor } from "../utils/corpus.js";
 const selector: CorpusSelector = {
   name: "MEDSL",
   stage: "raw",
-  formats: ["csv", "tab"],
+  sourceFormats: ["csv", "tab"],
 };
 
 const corpusDescriptor = await getCorpusDescriptor(selector);

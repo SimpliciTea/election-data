@@ -1,10 +1,7 @@
 import path from "node:path";
 import { fileExists } from "./file.js";
 import { readdir } from "node:fs/promises";
-import { CorpusSelector } from "./corpus.js";
-
-export const corpusNames = ["MEDSL"] as const;
-export type CorpusName = (typeof corpusNames)[number];
+import { DatasetSelector, DatasetName, DataStage } from "../dataset-configs.js";
 
 export const medslDataDir = path.resolve(
   import.meta.dirname,
@@ -35,11 +32,8 @@ export const paths = {
   processed: {},
 } as const;
 
-export type DataStage = keyof (typeof paths)["data"];
-export type FileFormat = "csv" | "tab" | "zip";
-
 export const getDataDirsFor = (
-  corpus: CorpusName, // TODO: corpus-scoped paths
+  corpus: DatasetName, // TODO: corpus-scoped paths
   stage: DataStage,
   type: "csv" | "tab" | "zip",
 ) => {
@@ -52,10 +46,10 @@ export const getDataDirsFor = (
   );
 };
 
-export const getFilePathsOf = async (selector: CorpusSelector) => {
+export const getFilePathsOf = async (selector: DatasetSelector) => {
   const filePaths: string[] = [];
 
-  for (const format of selector.formats) {
+  for (const format of selector.sourceFormats) {
     const dirs = getDataDirsFor(selector.name, selector.stage, format);
 
     for (const dir of dirs) {
@@ -73,14 +67,14 @@ export const getFilePathsOf = async (selector: CorpusSelector) => {
 // TODO: add abort signal?
 // TODO: perhaps generator fn to make compatible with for await of?
 export const forEachFilePathOf = async (
-  selector: CorpusSelector,
+  selector: DatasetSelector,
   cb: (filePath: string, i: number) => Promise<void>,
   { logProgress = true } = {},
 ) => {
   const filePaths = await getFilePathsOf(selector);
   const filePathCount = filePaths.length;
 
-  console.log(`Iterating ${selector.stage} ${selector.formats} files...`);
+  console.log(`Iterating ${selector.stage} ${selector.sourceFormats} files...`);
   for (const [i, filePath] of filePaths.entries()) {
     if (logProgress)
       process.stdout.write(`\rProcessing file ${i + 1} of ${filePathCount}...`);

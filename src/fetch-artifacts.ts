@@ -3,15 +3,15 @@ import path from "node:path";
 import { pipeline } from "node:stream/promises";
 import { createWriteStream } from "node:fs";
 import unzipper from "unzipper";
-import { fetchRepoFileListings, getRepoInfo } from "../utils/github.js";
+import { fetchRepoFileListings, getRepoInfo } from "./utils/github.js";
 import {
   getDataverseApi,
   GuestbookDescriptor,
   GuestbookSignature,
   makeOrQuery,
-} from "../apis/dataverse/dataverse.js";
-import { downloadWithStream } from "../utils/fetch.js";
-import { paths } from "../utils/index.js";
+} from "./apis/dataverse/dataverse.js";
+import { downloadWithStream } from "./utils/fetch.js";
+import { paths } from "./utils/index.js";
 
 const orgName = "MEDSL";
 

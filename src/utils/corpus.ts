@@ -9,14 +9,7 @@ import {
   zDuckDBTypeName,
   getDuckDbConnection,
 } from "./duckdb.js";
-import {
-  corpusNames,
-  CorpusName,
-  DataStage,
-  FileFormat,
-  forEachFilePathOf,
-  medslDataDir,
-} from "./paths.js";
+import { forEachFilePathOf, medslDataDir } from "./paths.js";
 import { fileExists } from "./file.js";
 import path from "node:path";
 import { readFile, writeFile } from "node:fs/promises";
@@ -24,12 +17,7 @@ import { groupBy } from "./array.js";
 import { Sql, sql } from "./sql.js";
 import chalk from "chalk";
 import Table from "cli-table3";
-
-export type CorpusSelector = {
-  name: CorpusName;
-  stage: DataStage;
-  formats: FileFormat[];
-};
+import { datasetNames, DatasetSelector } from "../dataset-configs.js";
 
 const zSimpleColumnDescriptorWithCount = zSimpleColumnDescriptor.extend({
   fileCount: z.number(),
@@ -45,7 +33,7 @@ const zColumnConflictDescriptor = z.object({
 type ColumnConflictDescriptor = z.infer<typeof zColumnConflictDescriptor>;
 
 export const zCorpusDescriptor = z.object({
-  name: z.enum(corpusNames),
+  name: z.enum(datasetNames),
   columnSummary: z.record(
     z.string(),
     z.array(zSimpleColumnDescriptorWithCount),
@@ -69,7 +57,7 @@ const parseColSlug = (slug: string) => {
 };
 
 // TODO: should format selection be part of corpus slug?
-const sluggifyCorpusSelector = (selector: CorpusSelector) =>
+const sluggifyCorpusSelector = (selector: DatasetSelector) =>
   `${selector.name}\0${selector.stage}`;
 
 type GetCorpusDescriptorOpts = {
@@ -85,11 +73,11 @@ type GetCorpusDescriptorOpts = {
 };
 
 // TODO: corpus-scoped paths
-const getDescriptorJsonPath = (selector: CorpusSelector) =>
+const getDescriptorJsonPath = (selector: DatasetSelector) =>
   path.join(medslDataDir, "corpus-descriptor.json");
 
 let descriptorCache: Record<string, CorpusDescriptor> = {};
-const getCachedDescriptor = async (selector: CorpusSelector) => {
+const getCachedDescriptor = async (selector: DatasetSelector) => {
   const slug = sluggifyCorpusSelector(selector);
   const jsonPath = getDescriptorJsonPath(selector);
 
@@ -105,7 +93,7 @@ const getCachedDescriptor = async (selector: CorpusSelector) => {
  * => forceRefresh || !fileExists(path) ? generate : getCached
  */
 export const getCorpusDescriptor = async (
-  selector: CorpusSelector,
+  selector: DatasetSelector,
   opts: GetCorpusDescriptorOpts = {},
 ) => {
   if (opts?.forceRefresh) {
@@ -119,7 +107,7 @@ export const getCorpusDescriptor = async (
 
 // TODO: current impl does not handle diff outside of name|type slug combo
 const generateCorpusDescriptor = async (
-  selector: CorpusSelector,
+  selector: DatasetSelector,
   { sampleSize }: GetCorpusDescriptorOpts,
 ): Promise<CorpusDescriptor> => {
   const fileDescriptorsByPath: Record<string, FileDescriptor> = {};
@@ -214,7 +202,7 @@ export const logColumnSummary = (
 };
 
 const getFileDescriptor = async (
-  corpusSelector: CorpusSelector,
+  corpusSelector: DatasetSelector,
   filePath: string,
 ) => {
   const corpusDescriptor = await getCorpusDescriptor(corpusSelector);
@@ -229,7 +217,7 @@ const getFileDescriptor = async (
 };
 
 export const getCorpusColumnValueSets = async (
-  selector: CorpusSelector,
+  selector: DatasetSelector,
   colNames: string[],
 ) => {
   const byFilePath: Record<string, Record<string, unknown[]>> = {};
@@ -302,7 +290,7 @@ const zConflictSampleRow = z.object({
 });
 type ConflictSampleRow = z.infer<typeof zConflictSampleRow>;
 
-export const describeColumnConflicts = async (selector: CorpusSelector) => {
+export const describeColumnConflicts = async (selector: DatasetSelector) => {
   const conn = await getDuckDbConnection();
   const corpus = await getCorpusDescriptor(selector);
 
@@ -323,7 +311,7 @@ export const describeColumnConflicts = async (selector: CorpusSelector) => {
           list_slice(
             list(DISTINCT column_value) FILTER (
               WHERE column_value IS NOT NULL
-                AND try_cast(column_value AS ${prevailingType}) IS NOT NULL
+                AND try_cast(column_value AS ${Sql.raw(prevailingType)}) IS NOT NULL
             ),
             1,
             5
@@ -337,7 +325,7 @@ export const describeColumnConflicts = async (selector: CorpusSelector) => {
           list_slice(
             list(DISTINCT column_value) FILTER (
               WHERE column_value IS NOT NULL
-                AND try_cast(column_value AS ${prevailingType}) IS NULL
+                AND try_cast(column_value AS ${Sql.raw(prevailingType)}) IS NULL
             ),
             1,
             5
@@ -351,8 +339,8 @@ export const describeColumnConflicts = async (selector: CorpusSelector) => {
           list_slice(
             list(DISTINCT column_value) FILTER (
               WHERE column_value IS NOT NULL
-                AND try_cast(column_value AS ${prevailingType}) IS NOT NULL
-                AND cast(try_cast(column_value AS ${prevailingType}) AS VARCHAR) <> column_value
+                AND try_cast(column_value AS ${Sql.raw(prevailingType)}) IS NOT NULL
+                AND cast(try_cast(column_value AS ${Sql.raw(prevailingType)}) AS VARCHAR) <> column_value
             ),
             1,
             5
@@ -368,7 +356,7 @@ export const describeColumnConflicts = async (selector: CorpusSelector) => {
         UNPIVOT (
           SELECT COLUMNS(*)::VARCHAR
           FROM (
-            SELECT ${targetColIds} ${fileDescriptor.Prompt}
+            SELECT ${targetColIds} ${Sql.raw(fileDescriptor.Prompt)}
           )
         )
         ON ${targetColIds}
